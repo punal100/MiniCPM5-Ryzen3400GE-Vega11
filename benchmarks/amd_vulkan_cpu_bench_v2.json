@@ -1,0 +1,169 @@
+[
+  {
+    "name": "cpu_avx2_t4",
+    "ready": true,
+    "load_s": 76.86,
+    "prompts": [
+      {
+        "id": "arith_smoke",
+        "wall_s": 15.62,
+        "prompt_n": 21,
+        "prompt_tok_s": 3.07,
+        "predicted_n": 49,
+        "decode_tok_s": 5.59,
+        "has_391": true,
+        "content_tail": "391"
+      },
+      {
+        "id": "sustained_160",
+        "wall_s": 41.96,
+        "prompt_n": 24,
+        "prompt_tok_s": 6.66,
+        "predicted_n": 160,
+        "decode_tok_s": 4.17,
+        "has_391": null,
+        "content_tail": ""
+      }
+    ],
+    "tasklist": "\"llama-server.exe\",\"12616\",\"Services\",\"0\",\"1,05,96,688 K\"",
+    "mem_lines": [
+      "[wsp-f16] promoted 8 resident tensors to native F16 (+16.00 MiB on CPU_Mapped) from 'C:\\llm_workspace\\overlays\\ovl_set1_shexp20_27_bf16.f16ovl' (source='hf_openbmb/MiniCPM5-15B-A2.5B_BF16_to_F16'; base GGUF untouched)",
+      "[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on CPU_Mapped)"
+    ]
+  },
+  {
+    "name": "cpu_avx2_t8",
+    "ready": true,
+    "load_s": 119.22,
+    "prompts": [
+      {
+        "id": "arith_smoke",
+        "wall_s": 20.1,
+        "prompt_n": 21,
+        "prompt_tok_s": 2.22,
+        "predicted_n": 49,
+        "decode_tok_s": 4.63,
+        "has_391": true,
+        "content_tail": "391"
+      },
+      {
+        "id": "sustained_160",
+        "wall_s": 25.59,
+        "prompt_n": 24,
+        "prompt_tok_s": 5.85,
+        "predicted_n": 160,
+        "decode_tok_s": 7.46,
+        "has_391": null,
+        "content_tail": ""
+      }
+    ],
+    "tasklist": "\"llama-server.exe\",\"19836\",\"Services\",\"0\",\"1,11,19,508 K\"",
+    "mem_lines": [
+      "[wsp-f16] promoted 8 resident tensors to native F16 (+16.00 MiB on CPU_Mapped) from 'C:\\llm_workspace\\overlays\\ovl_set1_shexp20_27_bf16.f16ovl' (source='hf_openbmb/MiniCPM5-15B-A2.5B_BF16_to_F16'; base GGUF untouched)",
+      "[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on CPU_Mapped)"
+    ]
+  },
+  {
+    "name": "vega11_vulkan_dense_only",
+    "ready": true,
+    "load_s": 22.33,
+    "prompts": [
+      {
+        "id": "arith_smoke",
+        "wall_s": 11.02,
+        "prompt_n": 21,
+        "prompt_tok_s": 14.84,
+        "predicted_n": 62,
+        "decode_tok_s": 6.46,
+        "has_391": true,
+        "content_tail": "391"
+      },
+      {
+        "id": "sustained_160",
+        "wall_s": 25.3,
+        "prompt_n": 24,
+        "prompt_tok_s": 15.7,
+        "predicted_n": 160,
+        "decode_tok_s": 6.73,
+        "has_391": null,
+        "content_tail": ""
+      }
+    ],
+    "tasklist": "\"llama-server.exe\",\"17656\",\"Services\",\"0\",\"98,67,356 K\"",
+    "mem_lines": [
+      "[wsp-f16] promoted 8 resident tensors to native F16 (+16.00 MiB on Vulkan1) from 'C:\\llm_workspace\\overlays\\ovl_set1_shexp20_27_bf16.f16ovl' (source='hf_openbmb/MiniCPM5-15B-A2.5B_BF16_to_F16'; base GGUF untouched)",
+      "[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on Vulkan1)"
+    ]
+  },
+  {
+    "name": "vega11_vulkan_22of28_moe",
+    "ready": true,
+    "load_s": 147.62,
+    "prompts": [
+      {
+        "id": "arith_smoke",
+        "wall_s": 20.03,
+        "prompt_n": 21,
+        "prompt_tok_s": 3.96,
+        "predicted_n": 62,
+        "decode_tok_s": 4.21,
+        "has_391": true,
+        "content_tail": "391"
+      },
+      {
+        "id": "sustained_160",
+        "wall_s": 32.67,
+        "prompt_n": 24,
+        "prompt_tok_s": 9.8,
+        "predicted_n": 160,
+        "decode_tok_s": 5.3,
+        "has_391": null,
+        "content_tail": ""
+      }
+    ],
+    "tasklist": "\"llama-server.exe\",\"1860\",\"Services\",\"0\",\"88,79,820 K\"",
+    "mem_lines": [
+      "[wsp-f16] promoted 8 resident tensors to native F16 (+16.00 MiB on Vulkan1) from 'C:\\llm_workspace\\overlays\\ovl_set1_shexp20_27_bf16.f16ovl' (source='hf_openbmb/MiniCPM5-15B-A2.5B_BF16_to_F16'; base GGUF untouched)",
+      "[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on Vulkan1)"
+    ]
+  },
+  {
+    "name": "vega11_vulkan_24of28_moe",
+    "ready": true,
+    "load_s": 153.2,
+    "prompts": [
+      {
+        "id": "arith_smoke",
+        "wall_s": 23.77,
+        "prompt_n": 21,
+        "prompt_tok_s": 1.98,
+        "predicted_n": 62,
+        "decode_tok_s": 4.72,
+        "has_391": true,
+        "content_tail": "391"
+      },
+      {
+        "id": "sustained_160",
+        "wall_s": 25.67,
+        "prompt_n": 24,
+        "prompt_tok_s": 14.87,
+        "predicted_n": 160,
+        "decode_tok_s": 6.66,
+        "has_391": null,
+        "content_tail": ""
+      }
+    ],
+    "tasklist": "\"llama-server.exe\",\"21080\",\"Services\",\"0\",\"51,21,328 K\"",
+    "mem_lines": [
+      "[wsp-f16] promoted 8 resident tensors to native F16 (+16.00 MiB on Vulkan1) from 'C:\\llm_workspace\\overlays\\ovl_set1_shexp20_27_bf16.f16ovl' (source='hf_openbmb/MiniCPM5-15B-A2.5B_BF16_to_F16'; base GGUF untouched)",
+      "[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on Vulkan1)"
+    ]
+  },
+  {
+    "name": "quadro_p600_vulkan_hybrid",
+    "ready": false,
+    "load_s": 33.42,
+    "prompts": [],
+    "error_tail": "-- the full capacity of the model will not be utilized\n[loop] opt-in soft <think> budget enabled: budget=700 ramp=48 (default OFF when unset)\n[loop] hard early-exit enabled: hard_ee_cos=0.0000, think_only=on, log=off (16.0 KiB on Vulkan0)\nggml_vulkan: Device memory allocation of size 798228480 failed.\nggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory\n0.13.330.128 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 1832469760\n0.13.330.136 E graph_reserve: failed to allocate compute buffers\n0.13.359.853 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers\n0.13.359.863 E common_init_result: failed to create context with model 'C:\\llm_workspace\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf'\n0.13.359.865 E common_init_from_params: failed to create context with model 'C:\\llm_workspace\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf'\n"
+  }
+]
