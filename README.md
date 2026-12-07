@@ -19,6 +19,7 @@ All accuracy runs use deterministic decoding (`temperature=0.0`, `max_tokens=102
 |---|---|---:|---|---:|---:|:---:|
 | **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, tail 23–27 MoE on CPU, RLVR v2 Adapter — Recommended)** | **42-Task Suite** | **`41/42` (97.6%)** | **`12/12` Math** · `9/10` Code · **`12/12` No-Hallucination** · **`8/8` Anti-Repetition** | `19.9 tok/s` | **`9.62 tok/s`** | **`0.0%`** |
 | **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, RLVR v2 Adapter)** | **48 Unseen Tasks** | **`37/48` (77.1%)** | **`21/24` Python Assert** · **`3/4` Stdio (`85.7%` coding)** · `6/10` Math · `7/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
+| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, RLVR v2 Adapter)** | **100 Unseen Tasks** | `69/100` (69.0%) | `40/52` Python Assert · **`3/4` Stdio** · `15/22` Math · `11/22` Grounded QA/Abstain (`0` timeouts) | — | — | — |
 | **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **42-Task Suite** | `40/42` (95.2%) | `11/12` Math · **`10/10` Code** · **`12/12` No-Hallucination** · `7/8` Anti-Repetition | `20.0 tok/s` | `9.77 tok/s` | **`0.0%`** |
 | **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **48 Unseen Tasks** | `35/48` (72.9%) | `20/24` Python Assert · `3/4` Stdio · `6/10` Math · `6/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
 | **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **100 Unseen Tasks** | **`74/100` (74.0%)** | `41/52` Python Assert · `3/4` Stdio · `17/22` Math · `13/22` Grounded QA/Abstain (`0` timeouts) | — | — | — |
