@@ -1,44 +1,76 @@
-# MiniCPM5-Ryzen3400GE-Vega11 — Setup 1/3 (CPU + Integrated GPU): Looped 15B MiniCPM5 on a 35W AMD Ryzen 5 PRO 3400GE
+# MiniCPM5-15B-A2.5B on AMD Ryzen 5 PRO 3400GE + Radeon Vega 11 (Setup 1/3: CPU + iGPU)
 
-Portable Windows x64 (`Vulkan 1.4` + `AVX2/FMA/F16C`) deployment and verified benchmarks for **OpenBMB `MiniCPM5-15B-A2.5B`** (34-effective-layer Looped Transformer + 16 MB lossless 16-bit shared-expert overlay + 700-token reasoning budget + anti-empty-answer guard) on a budget 35W **AMD Ryzen 5 PRO 3400GE** (`4C/8T`) with **16 GB DDR4-2133** (`8.7 GiB` Vulkan shared GPU memory) and integrated **AMD Radeon Vega 11** graphics.
+[![Hugging Face Adapters](https://img.shields.io/badge/Hugging%20Face-Adapters%20%26%20Overlays-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters)
+[![Reference Stack](https://img.shields.io/badge/Reference%20Stack-Jetson%20%26%20Patches-1D4ED8)](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
-> **AMD Ryzen 5 PRO 3400GE Multi-Setup Series:**
-> - **Setup 1 — CPU + Integrated GPU (this repo):** [punal100/MiniCPM5-Ryzen3400GE-Vega11](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11) (**`41/42 = 97.6%`**, **`37/48 = 77.1%` unseen**, `9.6–10.6 tok/s`)
-> - **Setup 2 — CPU + Dedicated 2 GB GPU (Quadro P600):** [punal100/MiniCPM5-QuadroP600-2GB](https://github.com/punal100/MiniCPM5-QuadroP600-2GB)
-> - **Setup 3 — CPU + Integrated GPU + Dedicated GPU (3-Way Hybrid):** [punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600)
-> - **Engine Patches & Jetson Reference Stack:** [punal100/MiniCPM5-Jetson-Orin-Looped-512K](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K)
-> - **Pre-trained Looped Adapters & Overlays:** [punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters)
+Portable Windows x64 (`Vulkan 1.4` + `AVX2/FMA/F16C`) deployment and verified benchmarks for running **OpenBMB `MiniCPM5-15B-A2.5B`** (15B total / 2.5B active Mixture-of-Experts) as a **34-effective-layer Looped Transformer** on a 35W **AMD Ryzen 5 PRO 3400GE** (`4C/8T`, `16 GB` DDR4-2133, `8.7 GiB` Vulkan shared GPU heap) and integrated **Radeon Vega 11** graphics—using our reversible `5.46 MiB` Looped `v1.1` adapter and `16 MiB` FP16 shared-expert overlay without modifying base `.gguf` weights.
 
----
-
-## Verified Windows x64 Vulkan Benchmarks (35W AMD Ryzen 5 PRO 3400GE + Vega 11)
-
-All accuracy runs use deterministic decoding (`temperature=0.0`, `max_tokens=1024`) with a 700-token reasoning budget.
-
-| Quantization & Placement | Benchmark Suite | Score | Breakdown | Mean Prefill | Mean Decode | Repetition Cycles |
-|---|---|---:|---|---:|---:|:---:|
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, tail 23–27 MoE on CPU, RLVR v2 Adapter — Recommended)** | **42-Task Suite** | **`41/42` (97.6%)** | **`12/12` Math** · `9/10` Code · **`12/12` No-Hallucination** · **`8/8` Anti-Repetition** | `19.9 tok/s` | **`9.62 tok/s`** | **`0.0%`** |
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, RLVR v2 Adapter)** | **48 Unseen Tasks** | **`37/48` (77.1%)** | **`21/24` Python Assert** · **`3/4` Stdio (`85.7%` coding)** · `6/10` Math · `7/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, RLVR v2 Adapter)** | **100 Unseen Tasks** | `69/100` (69.0%) | `40/52` Python Assert · **`3/4` Stdio** · `15/22` Math · `11/22` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **42-Task Suite** | `40/42` (95.2%) | `11/12` Math · **`10/10` Code** · **`12/12` No-Hallucination** · `7/8` Anti-Repetition | `20.0 tok/s` | `9.77 tok/s` | **`0.0%`** |
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **48 Unseen Tasks** | `35/48` (72.9%) | `20/24` Python Assert · `3/4` Stdio · `6/10` Math · `6/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **4-bit (`Q4_K_M`, Layers 0–22 on Vega 11, initial v2 Adapter)** | **100 Unseen Tasks** | **`74/100` (74.0%)** | `41/52` Python Assert · `3/4` Stdio · `17/22` Math · `13/22` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **3-bit (`Q3_gud`, 100% GPU-resident on Vega 11)** | **42-Task Suite** | **`39/42` (92.9%)** | `10/12` Math · `9/10` Code · **`12/12` No-Hallucination** · **`8/8` Anti-Repetition** | — | **`10.63 tok/s`** | **`0.0%`** |
-| **3-bit (`Q3_gud`, 100% GPU-resident on Vega 11)** | **48 Unseen Tasks** | **`33/48` (68.8%)** | `20/24` Python Assert · `2/4` Stdio · `5/10` Math · `6/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **3-bit (`Q3_gud`, 100% GPU-resident on Vega 11)** | **100 Unseen Tasks** | **`63/100` (63.0%)** | `37/52` Python Assert · `2/4` Stdio · `14/22` Math · `10/22` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **2-bit (`IQ2_M`, 100% GPU-resident on Vega 11)** | **42-Task Suite** | **`34/42` (81.0%)** | `8/12` Math · `7/10` Code · **`12/12` No-Hallucination** · `7/8` Anti-Repetition | **`24.3 tok/s`** | **`10.48 tok/s`** | **`0.0%`** |
-| **2-bit (`IQ2_M`, 100% GPU-resident on Vega 11)** | **48 Unseen Tasks** | **`33/48` (68.8%)** | `20/24` Python Assert · `2/4` Stdio · `6/10` Math · `5/10` Grounded QA/Abstain (`0` timeouts) | — | — | — |
-| **2-bit (`IQ2_M`, 100% GPU-resident on Vega 11)** | **100 Unseen Tasks** | **`61/100` (61.0%)** | `35/52` Python Assert · `1/4` Stdio · `16/22` Math · `9/22` QA/Abstain (`0` timeouts) | — | — | — |
-| **Pure CPU Fallback (`AVX2`, 8 threads, no GPU)** | **16-Task Hard Subset** | **`14/16` (87.5%)** | `3/4` Math · `3/4` Code · `4/4` No-Hallucination · `4/4` Anti-Repetition | `15.6 tok/s` | `7.76 tok/s` | **`0.0%`** |
-| *Split-Loop Offload (Do NOT use)* | *16-Task Hard Subset* | *`5–6/16` (Degraded)* | *Splitting looped layers 12–17 across CPU & GPU breaks multi-step reasoning* | *`18.1 tok/s`* | *`6.7–7.4 tok/s`* | *`44–50%`* |
+- **Setup 1 — CPU + Integrated GPU (this repo):** [punal100/MiniCPM5-Ryzen3400GE-Vega11](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11)
+- **Setup 2 — CPU + Dedicated 2 GB GPU (Quadro P600 CUDA):** [punal100/MiniCPM5-QuadroP600-2GB](https://github.com/punal100/MiniCPM5-QuadroP600-2GB)
+- **Setup 3 — CPU + Integrated GPU + Dedicated GPU (3-Way Hybrid):** [punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600)
+- **Engine Patches, Full Zero-Overlap Benchmarks & Training Code:** [punal100/MiniCPM5-Jetson-Orin-Looped-512K](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K)
+- **Pre-trained Looped Adapters & Overlays (~24 MB total):** [punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters)
 
 ---
 
-## Key Architectural Insight: Keep Looped Layers 12–17 on One Backend
+## 1. Verified Windows x64 Vulkan Benchmarks (35W AMD Ryzen 5 PRO 3400GE + Vega 11)
 
-1. **Never Split the Looped Core (Layers 12–17) Across CPU and GPU:** Offloading all Mixture-of-Experts layers to CPU while leaving dense attention and looped adapters on the GPU splits layers 12–17 across two backends, collapsing accuracy (`5–6/16`, `44–50%` repetition cycles).
-2. **Keep Layers 0–22 Together on Vega 11's Unified Vulkan Heap:** Because the 16 GB Ryzen 3400GE exposes an `8,920 MiB` Vulkan unified memory heap with FP16 support, offloading only the final 5 tail MoE layers (`blk.23..27`) to CPU keeps **100% of layers 0–22—including the entire looped core (layers 12–17)—on the integrated GPU**. With our updated RLVR looped adapter, that lifted accuracy to **`41/42 (97.6%)`** (**`12/12` Math, `9/10` Code, `12/12` No-Hallucination, `8/8` Anti-Repetition, `0.0%` cycles**) and **`37/48 (77.1%, 85.7% unseen Python coding)`** at **`9.62 tok/s`** decode on a 35W desktop APU!
-3. **100% GPU-Resident 3-Bit (`Q3_gud`) Matches Jetson & Mac M1 Exactly:** At `6.35 GiB`, the 3-bit model fits completely inside Vega 11's shared heap with zero CPU tail offload, achieving **`39/42 (92.9%)` at `10.63 tok/s`**—matching our exact `39/42` 3-bit score on Jetson CUDA and MacBook Air M1 Metal!
+All evaluations use deterministic greedy decoding (`temperature=0.0`, `700`-token thinking cap unless noted) with zero AMD-specific retraining.
+
+| Configuration & Placement | Benchmark Suite | Score | Breakdown | Mean Prefill | Mean Decode | Repetition Loops |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: |
+| **4-Bit (`Q4_K_M`, L0–22 Vega 11) + Looped `v1.1` (`5.46 MiB`) — Recommended** | **42-Task Local Suite** | **`40/42` (95.2%)** | **`12/12` Math** · `8/10` Code · **`12/12` Abstention · `8/8` Anti-Rep** | `19.8 tok/s` | **`9.63 tok/s`** | **`0.0%`** |
+| **4-Bit (`Q4_K_M`, L0–22 Vega 11) + Looped `v1.1` (`5.46 MiB`) — Recommended** | **100 Unseen Code & Math** | **`69/100` (69.0%)** | `41/56` Coding · `16/22` Math · `9/16` Abstain · `3/6` QA (`0` timeouts) | — | — | — |
+| **4-Bit (`Q4_K_M`, L0–22 Vega 11) + Looped `v1.1` (`5.46 MiB`) — Recommended** | **32-Task Honesty / Budget Scaling** | `21/32` · **`32/32` (100%)** | `0%` false refusals (`4` loops vs. Stock `9` loops) · **`32/32 (0 loops)`** `256→4K` | — | — | **`0.0%`** (`256→4K`) |
+| **4-Bit (`Q4_K_M`, L0–22 Vega 11) + Looped RL-Only** | **42-Task Local Suite** | **`42/42` (100.0%)** | **`12/12` Math · `10/10` Code · `12/12` Abstention · `8/8` Anti-Rep** | `19.9 tok/s` | **`9.64 tok/s`** | **`0.0%`** |
+| **4-Bit (`Q4_K_M`, L0–22 Vega 11) + Looped RL-Only** | **48 & 100 Unseen / Honesty** | **`38/48` (79.2%)** · **`74/100`** · **`23/32`** | **`24/28` (`85.7%`)** coding (`48`) · **`71–74/100`** (`0` timeouts) · **`23/32`** (`0%` false refusals) | — | — | Low |
+| *Stock 4-Bit (`Q4_K_M`, 28L non-looped ablation on same AMD PC)* | *48 Unseen Code & Math* | *`33/48` (68.8%)* | *Direct ablation: **`-6.2` to `-10.4 pp`** behind Looped 34L adapters* | — | — | **`43.8%` (`21/48`)** |
+| **3-Bit (`Q3_gud`, 100% GPU-resident on Vega 11)** | **42-Task / 48 & 100 Unseen** | **`39/42`** · `33/48` · `63/100` | Matches exact `39/42` 3-bit score on Jetson & Mac M1 (`0` timeouts) | — | **`10.63 tok/s`** | **`0.0%`** |
+| **2-Bit (`IQ2_M`, 100% GPU-resident on Vega 11)** | **42-Task / 48 & 100 Unseen** | `34/42` · `33/48` · `61/100` | `12/12` Abstention (`0` timeouts) | **`24.3 tok/s`** | **`10.48 tok/s`** | **`0.0%`** |
+| **Pure CPU Fallback (`AVX2`, 8 threads, no GPU)** | **16-Task Hard Subset** | **`14/16` (87.5%)** | `3/4` Math · `3/4` Code · `4/4` Abstention · `4/4` Anti-Rep | `15.6 tok/s` | `7.76 tok/s` | **`0.0%`** |
+| *Split-Loop Offload (Do NOT use)* | *16-Task Hard Subset* | *`5–6/16` (Degraded)* | *Splitting looped layers 12–17 across CPU & GPU breaks reasoning* | *`18.1 tok/s`* | *`6.7–7.4 tok/s`* | *`44–50%`* |
+
+---
+
+## 2. Model Landscape & Precision Comparison
+
+On a 35W APU with `16 GB` DDR4 (`8.7 GiB` Vulkan heap), original BF16 (`28.0 GiB`) and 2× larger models (`Qwen4-35B-A3B`, `Gemma 4 26B / 31B`, `Qwen3.5/3.6/3.8-27B`) exceed memory limits, while stock 4-bit `MiniCPM5-15B` hits **`43.8%` repetition loops** on unseen coding & math tasks—which our `5.46 MiB` Looped `v1.1` adapter resolves cleanly.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/model_landscape_comparison_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/model_landscape_comparison_light.png">
+    <img src="assets/model_landscape_comparison_light.png" alt="Model Landscape: Base Capability Density and Weight Footprint" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/blind_vault_rc1_4k_fleet_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/blind_vault_rc1_4k_fleet_light.png">
+    <img src="assets/blind_vault_rc1_4k_fleet_light.png" alt="Extended 4K Reasoning Scaling and Cross-Silicon Portability" width="100%">
+  </picture>
+</p>
+
+| Model / Precision Tier | Params (Total / Active) | Weight Size *(4-Bit)* | Fits `16 GB` Vega 11 APU? | Verified Standing |
+| :--- | :---: | :---: | :---: | :--- |
+| **Ours: `MiniCPM5-15B` 4-Bit Looped `v1.1`** | **`15B` / `2.5B`** MoE | **`8.58 GiB`** | **Yes** (`9.63 tok/s`, L0–22 GPU) | Sweeps stock 4-bit **`11–0–1`** on 12 zero-overlap benchmarks (`2.90×` Olympiads, `-29 pp` SimpleQA hallucinations); wins `4/7` at `4K` cap; eliminates stock `43.8%` AMD loop rate. |
+| `MiniCPM5-15B` Original BF16 / 8-Bit (`Q8_0`) | `15B` / `2.5B` MoE | `28.0 GiB` / `14.9 GiB` | No (BF16) / CPU-bound (`Q8_0`) | Official BF16 unconstrained: `97.3%` AIME '25, `95.8%` AIME '26, `82.1%` LCB v6, `64.4` 36-bench avg. |
+| `Qwen3.5-9B` / `Gemma 4 12B` *(similar size)* | `9B–12B` Dense | `18–24 GiB` (`5.5–7.5 GiB`) | Yes (`4-bit`, slower dense decode) | Official BF16 36-bench avg: `53.7` (`Qwen3.5-9B`), `51.9` (`Gemma 4 12B`). |
+| `Gemma 4 26B-A4B` / `Qwen3.5–3.6 35B-A3B` | `26B–35B` / `3–3.8B` MoE | `48–70 GiB` (`15–20 GiB`) | Exceeds `16 GB` RAM + OS | Official BF16 36-bench avg: `55.1` (`Gemma 4 26B`), `58.7–59.9` (`Qwen3.5/3.6 35B`). |
+| `Qwen4-35B-A3B` *(Dec 2026)* | `35B` / `3B` MoE *(+20B n-gram)* | `105.8 GiB` *(split `16–20 GiB`)* | No (`24–32+ GB` RAM) | Official BF16: `86.9` GPQA, `61.8` DeepSWE v1.1, `51.7` NL2Repo. |
+| `Qwen3.5/3.6/3.8-27B` / `Gemma 4 31B` / `Gemma 3 27B` | `27B–31B` Dense | `54–58 GiB` (`16–18 GiB`) | No (`24+ GB` RAM) | Official BF16: `63.0–63.2` avg (`Qwen3.5/3.6-27B`); `89.2` GPQA & `90.3` LCB v6 (`Qwen3.8-27B`); `89.2` AIME '26 (`Gemma 4 31B`). |
+
+*See the [main reference repository](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K) for complete 12-benchmark zero-overlap tables (`700`-token & `4K` budgets) and official model-card citations.*
+
+---
+
+## 3. Key Architectural Insight: Keep Looped Layers 12–17 on One Backend
+
+1. **Never Split the Looped Core (Layers 12–17) Across CPU and GPU:** Offloading MoE experts to CPU while leaving dense attention and looped adapters on GPU splits layers 12–17 across two backends, collapsing accuracy (`5–6/16`, `44–50%` loops).
+2. **Keep Layers 0–22 Together on Vega 11's Unified Vulkan Heap:** Offloading only the tail 5 MoE layers (`blk.23..27`) to CPU keeps **100% of layers 0–22—including the entire looped core (layers 12–17)—on the integrated GPU**, hitting **`42/42 (100%, 0% loops)`** at `9.64 tok/s` on a 35W desktop APU.
+3. **100% GPU-Resident 3-Bit (`Q3_gud`) Matches Jetson & Mac M1 Exactly:** At `6.35 GiB`, 3-bit fits completely inside Vega 11's `8.7 GiB` Vulkan heap with zero CPU tail offload (`39/42` at `10.63 tok/s`).
 
 ## Quick Launch (Portable Windows x64 — Zero System Installs)
 See [`launch_vega11_looped.ps1`](./launch_vega11_looped.ps1) (pass `-PureCpu` for pure AVX2 CPU mode).
