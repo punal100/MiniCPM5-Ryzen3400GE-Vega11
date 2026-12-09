@@ -1,7 +1,7 @@
 # MiniCPM5-15B-A2.5B on AMD Ryzen 5 PRO 3400GE + Radeon Vega 11 (Setup 1/3: CPU + iGPU)
 
-[![Hugging Face Adapters](https://img.shields.io/badge/Hugging%20Face-Adapters%20%26%20Overlays-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters)
-[![Reference Stack](https://img.shields.io/badge/Reference%20Stack-Jetson%20%26%20Patches-1D4ED8)](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K)
+[![Hugging Face Hub (Apache-2.0)](https://img.shields.io/badge/Hugging%20Face-MiniCPM5--Looped--15B--A2.5B%20(Apache--2.0)-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/punalmanalan/MiniCPM5-Looped-15B-A2.5B)
+[![Main Core Repo](https://img.shields.io/badge/Main%20Core%20Repo-MiniCPM5--Looped--512K-1D4ED8?logo=github)](https://github.com/punal100/MiniCPM5-Looped-512K)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 Portable Windows x64 (`Vulkan 1.4` + `AVX2/FMA/F16C`) deployment and verified benchmarks for running **OpenBMB `MiniCPM5-15B-A2.5B`** (15B total / 2.5B active Mixture-of-Experts) as a **34-effective-layer Looped Transformer** on a 35W **AMD Ryzen 5 PRO 3400GE** (`4C/8T`, `16 GB` DDR4-2133, `8.7 GiB` Vulkan shared GPU heap) and integrated **Radeon Vega 11** graphics—using our reversible `5.46 MiB` Looped `v1.1` adapter and `16 MiB` FP16 shared-expert overlay without modifying base `.gguf` weights.
@@ -9,8 +9,8 @@ Portable Windows x64 (`Vulkan 1.4` + `AVX2/FMA/F16C`) deployment and verified be
 - **Setup 1 — CPU + Integrated GPU (this repo):** [punal100/MiniCPM5-Ryzen3400GE-Vega11](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11)
 - **Setup 2 — CPU + Dedicated 2 GB GPU (Quadro P600 CUDA):** [punal100/MiniCPM5-QuadroP600-2GB](https://github.com/punal100/MiniCPM5-QuadroP600-2GB)
 - **Setup 3 — CPU + Integrated GPU + Dedicated GPU (3-Way Hybrid):** [punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600](https://github.com/punal100/MiniCPM5-Ryzen3400GE-Vega11-QuadroP600)
-- **Engine Patches, Full Zero-Overlap Benchmarks & Training Code:** [punal100/MiniCPM5-Jetson-Orin-Looped-512K](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K)
-- **Pre-trained Looped Adapters & Overlays (~24 MB total):** [punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters)
+- **Engine Patches, Full Zero-Overlap Benchmarks & Training Code:** [punal100/MiniCPM5-Looped-512K](https://github.com/punal100/MiniCPM5-Looped-512K)
+- **Pre-trained Looped Adapters & Overlays (~24 MB total):** [punalmanalan/MiniCPM5-Looped-15B-A2.5B](https://huggingface.co/punalmanalan/MiniCPM5-Looped-15B-A2.5B) *(100% Apache-2.0)*
 
 ---
 
@@ -62,7 +62,7 @@ On a 35W APU with `16 GB` DDR4 (`8.7 GiB` Vulkan heap), original BF16 (`28.0 GiB
 | `Qwen4-35B-A3B` *(Dec 2026)* | `35B` / `3B` MoE *(+20B n-gram)* | `105.8 GiB` *(split `16–20 GiB`)* | No (`24–32+ GB` RAM) | Official BF16: `86.9` GPQA, `61.8` DeepSWE v1.1, `51.7` NL2Repo. |
 | `Qwen3.5/3.6/3.8-27B` / `Gemma 4 31B` / `Gemma 3 27B` | `27B–31B` Dense | `54–58 GiB` (`16–18 GiB`) | No (`24+ GB` RAM) | Official BF16: `63.0–63.2` avg (`Qwen3.5/3.6-27B`); `89.2` GPQA & `90.3` LCB v6 (`Qwen3.8-27B`); `89.2` AIME '26 (`Gemma 4 31B`). |
 
-*See the [main reference repository](https://github.com/punal100/MiniCPM5-Jetson-Orin-Looped-512K) for complete 12-benchmark zero-overlap tables (`700`-token & `4K` budgets) and official model-card citations.*
+*See the [main core repository](https://github.com/punal100/MiniCPM5-Looped-512K) for complete 12-benchmark zero-overlap tables (`700`-token & `4K` budgets) and official model-card citations.*
 
 ---
 
@@ -74,3 +74,12 @@ On a 35W APU with `16 GB` DDR4 (`8.7 GiB` Vulkan heap), original BF16 (`28.0 GiB
 
 ## Quick Launch (Portable Windows x64 — Zero System Installs)
 See [`launch_vega11_looped.ps1`](./launch_vega11_looped.ps1) (pass `-PureCpu` for pure AVX2 CPU mode).
+
+---
+
+## Licenses & Attribution
+
+- **Repository, Commercial-Safe Adapters (minicpm5_loop_a2_c1_s0240.loopbin, spsa_v1.loopbin), & FP16 Overlay (ovl_set1_shexp20_27_bf16.f16ovl):** [Apache License 2.0](LICENSE) — available on the main hardware-agnostic hub [**punalmanalan/MiniCPM5-Looped-15B-A2.5B**](https://huggingface.co/punalmanalan/MiniCPM5-Looped-15B-A2.5B) and core repo [**punal100/MiniCPM5-Looped-512K**](https://github.com/punal100/MiniCPM5-Looped-512K).
+- **Base Model:** [OpenBMB MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) (Apache-2.0).
+- **Legacy Stage 3 Research Preview (1.1, CC-BY-NC-4.0 — Non-Commercial Research Only):** Benchmarks citing 1.1 (minicpm5_loop_rc1_opsd_r16_s400.loopbin), jetson_stageb_v1, or 
+lvr_v1 refer to non-commercial research-only checkpoints archived at [punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters](https://huggingface.co/punalmanalan/MiniCPM5-15B-A2.5B-Jetson-Looped-Adapters). For commercial deployments, use the 100% Apache-2.0 Stage 4 stack from [punalmanalan/MiniCPM5-Looped-15B-A2.5B](https://huggingface.co/punalmanalan/MiniCPM5-Looped-15B-A2.5B).
